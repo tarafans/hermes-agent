@@ -1,0 +1,24 @@
+name: aniwaffle
+title: Aniwaffle
+repo: https://github.com/NaryaAI/hermes-aniwaffle
+sha: 86962af00f5db2d33c058102bb509cb1daedad15
+description: "Aniwaffle text-to-speech as a Hermes voice provider (tts.provider: aniwaffle): Japanese-first, anime-style Waffle voices that take inline emotion (<happy>…</happy>), delivery (<whispering>…</whispering>) and sound ([laughing]) tags. Whole replies are written as WAV, which Hermes delivers as mono Opus voice notes when ffmpeg is installed, and voice mode streams each sentence as PCM over Aniwaffle's WebSocket. Text is cleaned before it is sent so common tag mistakes do not get a reply rejected and left silent: valid tags are kept in their plain form, closing tags altered by Hermes's speech text cleanup are restored, open spans are closed and other markup is removed. Voice (default builtin_voice_062), model (Waffle Mono, Mono Flash or Stereo), base URL (aniwaffle.com or jp.aniwaffle.com) and PCM sample rate (48 kHz default) are configurable. No new Python dependencies. Disclosure — sends the text being spoken, the voice ID, the model and your ANIWAFFLE_API_KEY (Authorization: Bearer) to aniwaffle.com, or to the https base_url you set; speech is billed to the key's Aniwaffle workspace, and Aniwaffle can keep generated audio in the workspace's history in Studio; generated audio is written to Hermes's audio cache; list_voices() reads the workspace's voice list from the same host; the text and the key are not logged; no tools, hooks or middleware, no shell commands or background processes, no telemetry."
+maintainer: NaryaAI
+tier: community
+category: voice
+requires_hermes: ">=0.21.6"
+docs_url: https://github.com/NaryaAI/hermes-aniwaffle#readme
+version: "0.1.0"
+readme: true
+platforms: []
+known_issues:
+  - "Before a workspace's first top-up Aniwaffle accepts at most 500 characters per request, while Hermes splits text for a plugin provider at 4,000; set tts.aniwaffle.max_text_length to 450 until then."
+  - "In voice mode Hermes cuts English replies into sentences before the provider sees them, so an emotion span covering several sentences colors only the first one."
+  - "Hermes plays and delivers speech in mono (a mono mix in voice mode, mono Opus for whole replies when ffmpeg is installed), so Waffle Stereo positioning does not reach the listener; only the intermediate WAV keeps both channels."
+  - "Under plugins.isolation: host, voice mode speaks each sentence as a whole file instead of streaming it."
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env:
+    - ANIWAFFLE_API_KEY
